@@ -1,19 +1,96 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/images/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="description" content="Rota Do Corte - Barbearia & Barbaterapia com Vaporizador de Ozónio no Paião, Figueira da Foz. Atendimento de excelência por Gabriel até às 22:00." />
-    <title>Rota Do Corte | Barbearia & Barbaterapia no Paião</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rota Do Corte | Barbearia &amp; Barbaterapia no Paião</title>
+    <meta name="description" content="Barbearia no Paião, Figueira da Foz. Cortes masculinos, barba e barbaterapia com vapor de ozónio por Gabriel. Agende online o seu horário até às 22:00." />
+    <link rel="canonical" href="https://rotadocorte.com/" />
     <meta name="google-site-verification" content="pxPd2b_2GA-hoK_2lbKcg-9xw_1wze_vAIckFEVKbjw" />
-    
-    <!-- Modern Craft Barber Typography: Fraunces, Plus Jakarta Sans, Outfit & Cormorant Garamond -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:url" content="https://rotadocorte.com/" />
+    <meta property="og:site_name" content="Rota Do Corte" />
+    <meta property="og:title" content="Rota Do Corte | Barbearia &amp; Barbaterapia no Paião" />
+    <meta property="og:description" content="Cortes de precisão, barba e barbaterapia com vapor de ozónio na Rua da Direita nº 75, Paião, Figueira da Foz. Agendamento online." />
+    <meta property="og:image" content="https://rotadocorte.com/images/hero_gabriel_beauty.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rota Do Corte | Barbearia &amp; Barbaterapia no Paião" />
+    <meta name="twitter:description" content="Cortes de precisão, barba e barbaterapia com vapor de ozónio no Paião, Figueira da Foz." />
+    <meta name="twitter:image" content="https://rotadocorte.com/images/hero_gabriel_beauty.png" />
+
+    <!-- Editorial Typography: Fraunces (Display) + Plus Jakarta Sans (Body/UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- LocalBusiness Schema (BarberShop) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BarberShop",
+        "name": "Rota Do Corte",
+        "url": "https://rotadocorte.com/",
+        "image": "https://rotadocorte.com/images/hero_gabriel_beauty.png",
+        "logo": "https://rotadocorte.com/images/logo.png",
+        "telephone": "+351935190491",
+        "priceRange": "€",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua da Direita nº 75",
+          "addressLocality": "Paião, Figueira da Foz",
+          "postalCode": "3090-495",
+          "addressCountry": "PT"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 40.0704142,
+          "longitude": -8.8054765
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Monday",
+            "opens": "13:00",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "10:00",
+            "closes": "13:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "14:00",
+            "closes": "22:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "10:00",
+            "closes": "13:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "14:00",
+            "closes": "18:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/rota_do_corte_/"
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-[#07080A] text-[#FAF8F5] antialiased selection:bg-[#C89B58] selection:text-black">
+  <body class="bg-[#11100E] text-[#F5F1EA] antialiased selection:bg-[#C89B58] selection:text-[#11100E]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

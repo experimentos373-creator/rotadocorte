@@ -1,56 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Clock, Check, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { servicesData } from "../data/services";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 
-const comboPlaylist = [
-  { src: "/videos/barbaterapia.mp4", duration: 3000 },      // Barbaterapia 1.º lugar com 3s
-  { src: "/videos/corte_normal.mp4", duration: 2500 },     // Corte Normal 2.5s
-  { src: "/videos/corte_barba.mp4", duration: 2500 },      // Corte & Barba 2.5s
-  { src: "/videos/razor_art_design.mp4", duration: 2500 }  // Razor Art Design 2.5s
-];
-
-function ComboPremiumVideoPlayer() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const videoRef = useRef(null);
-
-  useEffect(() => {
-    const currentItem = comboPlaylist[currentIndex];
-    const timer = setTimeout(() => {
-      setCurrentIndex((prev) => (prev + 1) % comboPlaylist.length);
-    }, currentItem.duration);
-
-    return () => clearTimeout(timer);
-  }, [currentIndex]);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.playbackRate = 1.25; // 1.25x speed
-      videoRef.current.play().catch(() => {});
-    }
-  }, [currentIndex]);
-
-  return (
-    <video
-      ref={videoRef}
-      key={comboPlaylist[currentIndex].src}
-      src={comboPlaylist[currentIndex].src}
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-      onLoadedMetadata={(e) => {
-        e.target.playbackRate = 1.25;
-        e.target.play().catch(() => {});
-      }}
-    />
-  );
-}
-
-function SingleServiceVideoPlayer({ videoUrl }) {
+function ActiveServiceMedia({ service }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -58,24 +12,32 @@ function SingleServiceVideoPlayer({ videoUrl }) {
       videoRef.current.playbackRate = 1.0;
       videoRef.current.play().catch(() => {});
     }
-  }, [videoUrl]);
+  }, [service?.video]);
+
+  if (service?.video) {
+    return (
+      <video
+        ref={videoRef}
+        key={service.video}
+        src={service.video}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="w-full h-full object-cover object-center"
+      />
+    );
+  }
 
   return (
-    <video
-      ref={videoRef}
-      src={videoUrl}
-      autoPlay
-      loop
-      muted
-      playsInline
-      preload="auto"
-      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-      onCanPlay={(e) => {
-        e.target.play().catch(() => {});
-      }}
-      onLoadedMetadata={(e) => {
-        e.target.play().catch(() => {});
-      }}
+    <img
+      src={service?.image}
+      alt={service?.name}
+      width="800"
+      height="600"
+      loading="lazy"
+      className="w-full h-full object-cover object-center"
     />
   );
 }
@@ -84,130 +46,151 @@ export default function ServicesPricing({ onSelectService }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const [activeId, setActiveId] = useState(servicesData[0]?.id);
+
+  const activeService = servicesData.find((s) => s.id === activeId) || servicesData[0];
+
+  const border = isDark ? "border-[#F5F1EA]/12" : "border-[#171512]/14";
+  const ink = isDark ? "text-[#F5F1EA]" : "text-[#171512]";
+  const muted = isDark ? "text-[#B3ABA0]" : "text-[#575047]";
+  const accent = isDark ? "text-[#C89B58]" : "text-[#8F6830]";
+  const rowActiveBg = isDark ? "bg-[#191714]" : "bg-[#EDE8DE]";
+  const panelBg = isDark ? "bg-[#191714]" : "bg-[#EDE8DE]";
 
   return (
-    <section id="servicos" className={`py-24 sm:py-32 border-b transition-colors duration-300 ${
-      isDark ? "bg-[#07080A] border-white/5" : "bg-[#F6F4EE] border-[#DED7C8]"
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Section Header without Cluttered Eyebrow Badges */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <h2 className={`font-serif text-3xl sm:text-5xl font-bold tracking-tight ${
-            isDark ? "text-[#FAF8F5]" : "text-[#1C1A17]"
-          }`}>
+    <section
+      id="servicos"
+      className={`py-20 sm:py-28 lg:py-36 border-b transition-colors duration-200 ${
+        isDark ? "bg-[#11100E]" : "bg-[#F6F3EC]"
+      } ${border}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Section Heading */}
+        <div className="max-w-2xl mb-14 space-y-4">
+          <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${accent}`}>
+            Preçário
+          </p>
+          <h2 className={`font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[1.06] ${ink}`}>
             {t.services.title}
           </h2>
-
-          <p className={`text-base sm:text-lg ${isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"}`}>
+          <p className={`text-base sm:text-lg leading-relaxed max-w-[60ch] ${muted}`}>
             {t.services.subtitle}
           </p>
         </div>
 
-        {/* 5 Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {servicesData.map((service) => (
-            <div
-              key={service.id}
-              className={`rounded-3xl p-6 flex flex-col justify-between group border transition-all duration-300 ${
-                isDark
-                  ? `bg-[#111318] border-white/10 hover:border-[#C89B58]/40 hover:-translate-y-1 shadow-lg ${
-                      service.featured ? "border-[#C89B58]/50 bg-gradient-to-b from-[#161820] to-[#101217]" : ""
-                    }`
-                  : `bg-white border-[#DED7C8] hover:border-[#9A7743] hover:-translate-y-1 shadow-sm ${
-                      service.featured ? "border-[#C29F6E] ring-1 ring-[#C29F6E]/40" : ""
-                    }`
-              }`}
-            >
-              <div className="space-y-4">
-                
-                {/* Photo or Video & Duration Badge */}
-                <div className={`relative rounded-2xl overflow-hidden aspect-16/10 ${isDark ? "bg-[#14161C]" : "bg-[#ECE7DC]"}`}>
-                  {service.id === "combo-premium" ? (
-                    <ComboPremiumVideoPlayer />
-                  ) : service.video ? (
-                    <SingleServiceVideoPlayer videoUrl={service.video} />
-                  ) : (
-                    <img
-                      src={service.image}
-                      alt={service.name}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
+        {/* Asymmetric Editorial Price List + Single Sticky Media Preview */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left: Typographic Price Table */}
+          <div className={`lg:col-span-7 border-y divide-y ${border}`}>
+            {servicesData.map((service, index) => {
+              const isSelected = service.id === activeService.id;
+              const num = String(index + 1).padStart(2, "0");
 
-                  {service.badge && (
-                    <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-                      <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-md backdrop-blur-xs ${
-                        isDark
-                          ? "bg-black/80 text-[#E5C268] border border-[#C89B58]/30"
-                          : "bg-[#1C1A17]/85 text-[#FAF8F5]"
-                      }`}>
-                        {service.badge}
+              return (
+                <div
+                  key={service.id}
+                  onMouseEnter={() => setActiveId(service.id)}
+                  onFocus={() => setActiveId(service.id)}
+                  className={`py-6 px-3 sm:px-4 transition-colors duration-150 ${
+                    isSelected ? rowActiveBg : "bg-transparent"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setActiveId(service.id)}
+                      className="text-left flex-1 min-w-0 cursor-pointer group"
+                    >
+                      <div className="flex items-baseline gap-3">
+                        <span className={`text-xs font-semibold tabular-nums shrink-0 ${accent}`}>
+                          {num}
+                        </span>
+                        <h3 className={`font-serif text-xl sm:text-2xl font-normal leading-snug transition-colors ${ink} ${
+                          isDark ? "group-hover:text-[#C89B58]" : "group-hover:text-[#8F6830]"
+                        }`}>
+                          {service.name}
+                        </h3>
+                      </div>
+
+                      <p className={`mt-2 pl-7 text-sm leading-relaxed max-w-[54ch] ${muted}`}>
+                        {service.shortDesc}
+                      </p>
+
+                      <div className={`mt-2.5 pl-7 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums ${muted}`}>
+                        <span>{service.duration}</span>
+                        {service.badge && (
+                          <span className={`uppercase tracking-[0.08em] font-semibold ${accent}`}>
+                            {service.badge}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+
+                    <div className="flex flex-col items-end gap-3 shrink-0">
+                      <span className={`font-serif text-xl sm:text-2xl tabular-nums whitespace-nowrap ${ink}`}>
+                        {service.priceFormatted}
                       </span>
+                      <button
+                        type="button"
+                        onClick={() => onSelectService(service)}
+                        className={`min-h-[40px] px-4 rounded-[4px] border text-xs font-semibold uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap ${
+                          isDark
+                            ? "border-[#F5F1EA]/25 text-[#F5F1EA] hover:bg-[#C89B58] hover:border-[#C89B58] hover:text-[#11100E]"
+                            : "border-[#171512]/25 text-[#171512] hover:bg-[#8F6830] hover:border-[#8F6830] hover:text-[#F6F3EC]"
+                        }`}
+                      >
+                        Agendar
+                      </button>
                     </div>
-                  )}
-
-                  <div className="absolute bottom-3 right-3 z-10">
-                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-lg backdrop-blur-xs flex items-center gap-1.5 ${
-                      isDark
-                        ? "bg-black/80 text-[#FAF8F5] border border-white/10"
-                        : "bg-white/90 text-[#1C1A17] shadow-sm"
-                    }`}>
-                      <Clock className="w-3 h-3 text-[#C89B58]" />
-                      {service.duration}
-                    </span>
                   </div>
                 </div>
+              );
+            })}
+          </div>
 
-                {/* Title & Price */}
-                <div className="flex items-start justify-between gap-2 pt-2">
-                  <h3 className={`font-serif text-xl sm:text-2xl font-bold leading-tight ${
-                    isDark ? "text-[#FAF8F5] group-hover:text-[#E5C268]" : "text-[#1C1A17]"
-                  } transition-colors`}>
-                    {service.name}
-                  </h3>
-                  <span className={`font-serif text-2xl font-bold shrink-0 ${
-                    isDark ? "text-gold-gradient" : "text-[#9A7743]"
-                  }`}>
-                    {service.priceFormatted}
+          {/* Right: Single Active Service Preview (Sticky on Desktop) */}
+          <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
+            <div className={`rounded-[4px] border overflow-hidden ${border} ${panelBg}`}>
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#11100E]">
+                <ActiveServiceMedia service={activeService} />
+              </div>
+
+              <div className="p-6 space-y-5">
+                <div className={`flex items-baseline justify-between gap-4 pb-4 border-b ${border}`}>
+                  <div>
+                    <p className={`text-xs uppercase tracking-[0.1em] ${muted} tabular-nums`}>
+                      {activeService.duration}
+                    </p>
+                    <h3 className={`font-serif text-2xl font-normal mt-1 ${ink}`}>
+                      {activeService.name}
+                    </h3>
+                  </div>
+                  <span className={`font-serif text-2xl tabular-nums shrink-0 ${accent}`}>
+                    {activeService.priceFormatted}
                   </span>
                 </div>
 
-                <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"}`}>
-                  {service.shortDesc}
-                </p>
-
-                {/* Details Checklist */}
-                <div className={`space-y-2 pt-3 border-t ${isDark ? "border-white/5" : "border-[#DED7C8]/60"}`}>
-                  {service.details.map((detail, idx) => (
-                    <div key={idx} className={`flex items-start gap-2 text-xs ${isDark ? "text-[#C5BDB0]" : "text-[#3D372F]"}`}>
-                      <Check className="w-3.5 h-3.5 text-[#C89B58] shrink-0 mt-0.5" />
+                <ul className="space-y-2.5">
+                  {activeService.details.map((detail, idx) => (
+                    <li key={idx} className={`flex items-start gap-2.5 text-sm leading-snug ${muted}`}>
+                      <Check className={`w-4 h-4 shrink-0 mt-0.5 ${accent}`} />
                       <span>{detail}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
 
-              {/* Action Button */}
-              <div className="pt-6 mt-2">
                 <button
                   type="button"
-                  onClick={() => onSelectService(service)}
-                  className={`w-full py-3.5 text-xs uppercase tracking-wider font-bold rounded-full flex items-center justify-center gap-2 cursor-pointer transition-all ${
-                    isDark
-                      ? service.featured ? "btn-pill-gold" : "btn-pill-outline-dark"
-                      : service.featured ? "bg-[#1C1A17] text-white hover:bg-[#2F2B26]" : "bg-white border border-[#DED7C8] text-[#1C1A17] hover:bg-[#F6F4EE]"
-                  }`}
+                  onClick={() => onSelectService(activeService)}
+                  className={`w-full ${isDark ? "btn-primary" : "btn-primary-light"}`}
                 >
-                  <span>Agendar {service.priceFormatted}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <span>Agendar {activeService.name}</span>
+                  <ArrowUpRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
-          ))}
+          </aside>
         </div>
-
       </div>
     </section>
   );

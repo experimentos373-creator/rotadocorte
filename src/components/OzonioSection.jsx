@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Droplets, Shield, Wind, ArrowUpRight, Volume2, VolumeX, Play, Pause } from "lucide-react";
+import { ArrowUpRight, Volume2, VolumeX, Play, Pause } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { useTheme } from "../context/ThemeContext";
 
@@ -13,157 +13,141 @@ export default function OzonioSection({ onOpenBooking }) {
   const [isMuted, setIsMuted] = useState(true);
 
   const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-        setIsPlaying(false);
-      } else {
-        videoRef.current.play();
-        setIsPlaying(true);
-      }
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play().catch(() => {});
+      setIsPlaying(true);
     }
   };
 
   const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
+    if (!videoRef.current) return;
+    videoRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
   };
 
   const benefits = [
     {
-      icon: Wind,
+      num: "01",
       title: t.ozone?.benefit1Title || "Abertura dos Poros & Suavidade",
       desc: t.ozone?.benefit1Desc || "O vapor aquecido amolece os pelos mais resistentes, permitindo um deslize suave da navalha sem puxões ou irritações."
     },
     {
-      icon: Shield,
+      num: "02",
       title: t.ozone?.benefit2Title || "Ação Antibacteriana & Anti-Foliculite",
       desc: t.ozone?.benefit2Desc || "As propriedades do ozónio purificam a epiderme, eliminam bactérias e previnem borbulhas ou pelos encravados."
     },
     {
-      icon: Droplets,
+      num: "03",
       title: t.ozone?.benefit3Title || "Toalha Quente Aromática & Hidratação",
-      desc: t.ozone?.benefit3Desc || "Infusão de toalha de algodão aquecida com óleos essenciais para uma sensação de spa e relaxamento profundo."
+      desc: t.ozone?.benefit3Desc || "Infusão de toalha de algodão aquecida com óleos essenciais para cuidado dérmico e relaxamento profundo."
     }
   ];
 
+  const border = isDark ? "border-[#F5F1EA]/12" : "border-[#171512]/14";
+  const ink = isDark ? "text-[#F5F1EA]" : "text-[#171512]";
+  const muted = isDark ? "text-[#B3ABA0]" : "text-[#575047]";
+  const accent = isDark ? "text-[#C89B58]" : "text-[#8F6830]";
+
   return (
-    <section id="ozonio" className={`py-24 sm:py-32 border-b relative overflow-hidden transition-colors duration-300 ${
-      isDark ? "bg-[#090A0E] border-white/5" : "bg-white border-[#DED7C8]"
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
-          {/* Left: Real Ozone Steamer Video Player */}
+    <section
+      id="ozonio"
+      className={`py-20 sm:py-28 lg:py-36 border-b transition-colors duration-200 ${
+        isDark ? "bg-[#151310]" : "bg-[#EDE8DE]"
+      } ${border}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Direct real video without card-inside-card wrapper */}
           <div className="lg:col-span-5">
-            <div className={`p-3.5 rounded-3xl relative shadow-2xl border ${
-              isDark ? "bg-[#13151B] border-[#C89B58]/40" : "bg-[#FAF8F5] border-[#DED7C8]"
-            }`}>
-              <div className="rounded-2xl overflow-hidden aspect-4/5 relative group bg-black">
-                
-                {/* Real Barbaterapia Video */}
-                <video
-                  ref={videoRef}
-                  src="/videos/barbaterapia.mp4"
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-700 cursor-pointer"
+            <div className={`rounded-[4px] overflow-hidden border aspect-[4/5] relative bg-[#11100E] ${border}`}>
+              <video
+                ref={videoRef}
+                src="/videos/barbaterapia.mp4"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover object-center cursor-pointer"
+                onClick={togglePlay}
+              />
+
+              <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+                <button
+                  type="button"
+                  onClick={toggleMute}
+                  className="min-h-[40px] min-w-[40px] rounded-[4px] bg-[#11100E]/85 hover:bg-[#11100E] text-[#F5F1EA] border border-[#F5F1EA]/20 flex items-center justify-center transition-colors cursor-pointer"
+                  title={isMuted ? "Ativar som" : "Desativar som"}
+                  aria-label={isMuted ? "Ativar som do vídeo" : "Desativar som do vídeo"}
+                >
+                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#C89B58]" />}
+                </button>
+
+                <button
+                  type="button"
                   onClick={togglePlay}
-                />
-
-                {/* Top Video Overlay Controls (Play/Pause & Mute/Unmute) */}
-                <div className="absolute top-3 right-3 flex items-center gap-2 z-20">
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    className="p-2.5 rounded-full bg-black/75 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all cursor-pointer"
-                    title={isMuted ? "Ativar Som" : "Desativar Som"}
-                  >
-                    {isMuted ? <VolumeX className="w-4 h-4 text-[#C89B58]" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    className="p-2.5 rounded-full bg-black/75 hover:bg-black/90 text-white backdrop-blur-md border border-white/20 transition-all cursor-pointer"
-                    title={isPlaying ? "Pausar Vídeo" : "Reproduzir Vídeo"}
-                  >
-                    {isPlaying ? <Pause className="w-4 h-4 text-white" /> : <Play className="w-4 h-4 text-[#E5C268]" />}
-                  </button>
-                </div>
-
+                  className="min-h-[40px] min-w-[40px] rounded-[4px] bg-[#11100E]/85 hover:bg-[#11100E] text-[#F5F1EA] border border-[#F5F1EA]/20 flex items-center justify-center transition-colors cursor-pointer"
+                  title={isPlaying ? "Pausar vídeo" : "Reproduzir vídeo"}
+                  aria-label={isPlaying ? "Pausar vídeo" : "Reproduzir vídeo"}
+                >
+                  {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 text-[#C89B58]" />}
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Right: Benefits & Explanation */}
-          <div className="lg:col-span-7 space-y-7 text-left">
-            <h2 className={`font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight ${
-              isDark ? "text-[#FAF8F5]" : "text-[#1C1A17]"
-            }`}>
-              {t.ozone?.titlePrefix || "Barbaterapia com"} <span className={isDark ? "text-gold-gradient" : "text-[#9A7743]"}>{t.ozone?.titleHighlight || "Vaporizador de Ozónio"}</span>
-            </h2>
-
-            <p className={`text-base sm:text-lg leading-relaxed ${
-              isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"
-            }`}>
-              {t.ozone?.description}
-            </p>
-
-            <div className="space-y-3.5 pt-2">
-              {benefits.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={idx}
-                    className={`p-4 rounded-2xl border flex items-start gap-4 transition-colors ${
-                      isDark
-                        ? "bg-[#13151B] border-white/5 hover:border-[#C89B58]/30"
-                        : "bg-[#F6F4EE] border-[#DED7C8]/70 hover:border-[#C89B58]/60"
-                    }`}
-                  >
-                    <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${
-                      isDark
-                        ? "bg-[#C89B58]/10 border-[#C89B58]/30 text-[#E5C268]"
-                        : "bg-white border-[#DED7C8] text-[#9A7743] shadow-xs"
-                    }`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1">
-                      <h3 className={`text-base font-bold ${isDark ? "text-[#FAF8F5]" : "text-[#1C1A17]"}`}>
-                        {item.title}
-                      </h3>
-                      <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"}`}>
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+          {/* Editorial numbered ritual list */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="space-y-4">
+              <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${accent}`}>
+                Especialidade
+              </p>
+              <h2 className={`font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[1.06] ${ink}`}>
+                {t.ozone?.titlePrefix || "Barbaterapia com"}{" "}
+                <span className={accent}>
+                  {t.ozone?.titleHighlight || "Vaporizador de Ozónio"}
+                </span>
+              </h2>
+              <p className={`text-base sm:text-lg leading-relaxed max-w-[62ch] ${muted}`}>
+                {t.ozone?.description}
+              </p>
             </div>
 
-            <div className="pt-2 flex items-center gap-4">
+            <ol className={`divide-y border-y ${border}`}>
+              {benefits.map((item) => (
+                <li key={item.num} className="py-6 grid grid-cols-12 gap-4 items-baseline">
+                  <span className={`col-span-2 sm:col-span-1 font-serif text-lg tabular-nums ${accent}`}>
+                    {item.num}
+                  </span>
+                  <div className="col-span-10 sm:col-span-11 space-y-1">
+                    <h3 className={`font-serif text-xl sm:text-2xl font-normal ${ink}`}>
+                      {item.title}
+                    </h3>
+                    <p className={`text-sm sm:text-base leading-relaxed max-w-[58ch] ${muted}`}>
+                      {item.desc}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={() => onOpenBooking({ id: "corte-barba-terapia", name: "Corte e Barba Terapia", priceFormatted: "17,00 €" })}
-                className={`text-xs uppercase tracking-[0.16em] px-7 py-4 rounded-full flex items-center gap-2 cursor-pointer shadow-xl font-bold transition-all ${
-                  isDark ? "btn-pill-gold" : "bg-[#1C1A17] text-[#FAF8F5] hover:bg-[#2F2B26]"
-                }`}
+                className={isDark ? "btn-primary w-full sm:w-auto px-7" : "btn-primary-light w-full sm:w-auto px-7"}
               >
                 <span>{t.ozone?.cta || "Agendar Barbaterapia (€ 17)"}</span>
-                <ArrowUpRight className={`w-3.5 h-3.5 ${isDark ? "text-black" : "text-[#D6B78B]"}`} />
+                <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
-
           </div>
-
         </div>
       </div>
     </section>
   );
 }
-

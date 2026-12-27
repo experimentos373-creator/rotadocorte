@@ -94,7 +94,7 @@ export const clientReviews = [
 export const faqs = [
   {
     question: "É necessário agendar previamente ou atendem por ordem de chegada?",
-    answer: "Trabalhamos preferencialmente com agendamento prévio através da nossa plataforma online (TuaAgenda) ou por WhatsApp, garantindo que é atendido na hora certa sem esperas. No entanto, havendo vaga no momento, recebemos clientes de imediato."
+    answer: "Trabalhamos preferencialmente com agendamento prévio através do nosso agendamento online neste website ou por WhatsApp, garantindo que é atendido na hora certa sem esperas. No entanto, havendo vaga no momento, recebemos clientes de imediato."
   },
   {
     question: "Qual a vantagem do vaporizador de ozónio na Barba Terapia?",

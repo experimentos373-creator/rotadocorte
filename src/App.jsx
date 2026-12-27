@@ -57,12 +57,12 @@ function MainLayout() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans transition-colors duration-300 ${
+    <div className={`min-h-screen flex flex-col font-sans transition-colors duration-200 ${
       isAdmin
-        ? "bg-[#0A0B0E] text-[#FAF8F5]"
+        ? "bg-[#11100E] text-[#F5F1EA]"
         : theme === "dark"
-          ? "bg-[#07080A] text-[#FAF8F5] selection:bg-[#C89B58] selection:text-black"
-          : "bg-[#F6F4EE] text-[#1C1A17] selection:bg-[#C89B58] selection:text-white"
+          ? "bg-[#11100E] text-[#F5F1EA] selection:bg-[#C89B58] selection:text-[#11100E]"
+          : "bg-[#F6F3EC] text-[#171512] selection:bg-[#8F6830] selection:text-[#F6F3EC]"
     }`}>
       <ScrollToTop />
 

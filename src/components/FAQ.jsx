@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 import { faqs } from "../data/gallery";
 import { useTheme } from "../context/ThemeContext";
 
@@ -12,66 +12,63 @@ export default function FAQ() {
     setOpenIndex(openIndex === idx ? -1 : idx);
   };
 
+  const border = isDark ? "border-[#F5F1EA]/12" : "border-[#171512]/14";
+  const ink = isDark ? "text-[#F5F1EA]" : "text-[#171512]";
+  const muted = isDark ? "text-[#B3ABA0]" : "text-[#575047]";
+  const accent = isDark ? "text-[#C89B58]" : "text-[#8F6830]";
+
   return (
-    <section className={`py-24 sm:py-32 border-b transition-colors duration-300 ${
-      isDark ? "bg-[#07080A] border-white/5" : "bg-white border-[#DED7C8]"
-    }`}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Header without Badges */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <h2 className={`font-serif text-3xl sm:text-4xl font-bold tracking-tight ${
-            isDark ? "text-[#FAF8F5]" : "text-[#1C1A17]"
-          }`}>
-            Perguntas & Respostas
-          </h2>
+    <section
+      id="faq"
+      className={`py-20 sm:py-28 lg:py-32 border-b transition-colors duration-200 ${
+        isDark ? "bg-[#11100E]" : "bg-[#F6F3EC]"
+      } ${border}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-4 space-y-4">
+            <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${accent}`}>
+              Perguntas Frequentes
+            </p>
+            <h2 className={`font-serif text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.06] ${ink}`}>
+              Antes de marcar
+            </h2>
+            <p className={`text-base leading-relaxed ${muted}`}>
+              Informação direta sobre agendamentos, barbaterapia com ozónio e horários no Paião.
+            </p>
+          </div>
 
-          <p className={`text-base ${isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"}`}>
-            Tudo o que precisa de saber sobre os nossos serviços e horário no Paião.
-          </p>
-        </div>
+          <div className={`lg:col-span-8 border-y divide-y ${border}`}>
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <div key={index} className="py-1">
+                  <button
+                    type="button"
+                    onClick={() => toggle(index)}
+                    aria-expanded={isOpen}
+                    className="w-full py-5 text-left flex items-center justify-between gap-6 cursor-pointer min-h-[48px] group"
+                  >
+                    <span className={`font-serif text-lg sm:text-xl font-normal leading-snug transition-colors ${ink} ${
+                      isDark ? "group-hover:text-[#C89B58]" : "group-hover:text-[#8F6830]"
+                    }`}>
+                      {faq.question}
+                    </span>
+                    <span className={`shrink-0 ${accent}`} aria-hidden="true">
+                      {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+                    </span>
+                  </button>
 
-        {/* Accordion */}
-        <div className="space-y-3.5">
-          {faqs.map((faq, index) => (
-            <div
-              key={index}
-              className={`rounded-2xl overflow-hidden border transition-all ${
-                isDark
-                  ? "bg-[#111318] border-white/10 hover:border-[#C89B58]/30"
-                  : "bg-white border-[#DED7C8] hover:border-[#9A7743] shadow-xs"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggle(index)}
-                className={`w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer transition-colors ${
-                  isDark ? "hover:bg-white/5" : "hover:bg-[#FAF8F5]"
-                }`}
-              >
-                <span className={`font-serif text-base sm:text-lg font-bold ${
-                  isDark ? "text-[#FAF8F5]" : "text-[#1C1A17]"
-                }`}>
-                  {faq.question}
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 shrink-0 transition-transform duration-300 ${
-                    isDark ? "text-[#C89B58]" : "text-[#9A7743]"
-                  } ${openIndex === index ? "rotate-180" : ""}`}
-                />
-              </button>
-
-              {openIndex === index && (
-                <div className={`px-5 pb-5 text-xs sm:text-sm leading-relaxed border-t pt-3.5 text-left ${
-                  isDark ? "text-[#9E9EA7] border-white/5" : "text-[#5C554B] border-[#DED7C8]/40"
-                }`}>
-                  {faq.answer}
+                  {isOpen && (
+                    <div className={`pb-6 pr-8 text-sm sm:text-base leading-relaxed max-w-[62ch] ${muted}`}>
+                      {faq.answer}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
-
       </div>
     </section>
   );

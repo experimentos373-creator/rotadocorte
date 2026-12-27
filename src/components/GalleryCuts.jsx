@@ -10,39 +10,68 @@ export default function GalleryCuts() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
-  return (
-    <section id="galeria" className={`py-24 sm:py-32 border-b transition-colors duration-300 ${
-      isDark ? "bg-[#07080A] border-white/5" : "bg-[#F6F4EE] border-[#DED7C8]"
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Section Header without Cluttered Eyebrow Badges */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <h2 className={`font-serif text-3xl sm:text-5xl font-bold tracking-tight ${
-            isDark ? "text-[#FAF8F5]" : "text-[#1C1A17]"
-          }`}>
-            {t.gallery.title}
-          </h2>
+  const border = isDark ? "border-[#F5F1EA]/12" : "border-[#171512]/14";
+  const ink = isDark ? "text-[#F5F1EA]" : "text-[#171512]";
+  const muted = isDark ? "text-[#B3ABA0]" : "text-[#575047]";
+  const accent = isDark ? "text-[#C89B58]" : "text-[#8F6830]";
 
-          <p className={`text-base sm:text-lg ${isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"}`}>
-            {t.gallery.subtitle}
-          </p>
+  // Asymmetric editorial spans on desktop (avoids 3 identical repeated columns)
+  const getSpanClass = (idx) => {
+    if (idx === 0) return "md:col-span-7";
+    if (idx === 1) return "md:col-span-5";
+    if (idx === 2) return "md:col-span-4";
+    if (idx === 3) return "md:col-span-4";
+    if (idx === 4) return "md:col-span-4";
+    return "md:col-span-12 lg:col-span-6";
+  };
+
+  return (
+    <section
+      id="galeria"
+      className={`py-20 sm:py-28 lg:py-36 border-b transition-colors duration-200 ${
+        isDark ? "bg-[#11100E]" : "bg-[#F6F3EC]"
+      } ${border}`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl space-y-4">
+            <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${accent}`}>
+              Galeria
+            </p>
+            <h2 className={`font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-normal leading-[1.06] ${ink}`}>
+              {t.gallery.title}
+            </h2>
+            <p className={`text-base sm:text-lg leading-relaxed max-w-[58ch] ${muted}`}>
+              {t.gallery.subtitle}
+            </p>
+          </div>
+
+          <a
+            href={shopInfo.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${isDark ? "btn-secondary-dark" : "btn-secondary-light"} shrink-0 w-full sm:w-auto`}
+          >
+            <Instagram className="w-4 h-4" />
+            <span>{shopInfo.instagramHandle}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        {/* Real Cuts Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-          {galleryItems.map((item) => (
-            <div
+        {/* Asymmetric editorial grid with crisp photos (no overlays, no floating badges) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10">
+          {galleryItems.map((item, idx) => (
+            <figure
               key={item.id}
-              className={`rounded-3xl overflow-hidden group relative border transition-all duration-300 ${
-                isDark
-                  ? "bg-[#111318] border-white/10 hover:border-[#C89B58]/40 shadow-lg"
-                  : "bg-white border-[#DED7C8] hover:border-[#9A7743] shadow-sm"
-              }`}
+              className={`group flex flex-col ${getSpanClass(idx)}`}
             >
-              <div className={`aspect-square w-full overflow-hidden relative ${
-                isDark ? "bg-[#181A20]" : "bg-[#ECE7DC]"
-              }`}>
+              <div className={`w-full overflow-hidden rounded-[4px] border ${border} ${
+                idx === 0 || idx === 1
+                  ? "aspect-[4/3]"
+                  : idx === 5
+                    ? "aspect-[16/9]"
+                    : "aspect-[4/5]"
+              } ${isDark ? "bg-[#191714]" : "bg-[#EDE8DE]"}`}>
                 {item.video ? (
                   <video
                     src={item.video}
@@ -50,61 +79,35 @@ export default function GalleryCuts() {
                     loop
                     muted
                     playsInline
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    preload="metadata"
+                    className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 ) : (
                   <img
                     src={item.image}
                     alt={item.title}
-                    className={`w-full h-full object-cover ${item.objectPosition || "object-center"} group-hover:scale-105 transition-transform duration-500`}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${item.objectPosition || "object-center"} transition-transform duration-300 group-hover:scale-[1.02]`}
                   />
                 )}
-                
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70 group-hover:opacity-90 transition-opacity pointer-events-none"></div>
-
-                <div className="absolute top-3 left-3 z-10">
-                  <span className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-md backdrop-blur-xs ${
-                    isDark
-                      ? "bg-black/80 text-[#E5C268] border border-[#C89B58]/30"
-                      : "bg-[#1C1A17]/85 text-[#FAF8F5]"
-                  }`}>
-                    {item.categoryLabel}
-                  </span>
-                </div>
               </div>
 
-              <div className="p-4 text-left">
-                <h3 className={`font-serif text-base font-bold leading-tight ${
-                  isDark ? "text-[#FAF8F5] group-hover:text-[#E5C268]" : "text-[#1C1A17]"
-                } transition-colors`}>
+              <figcaption className={`mt-3 pt-3 border-t ${border} flex flex-col gap-1`}>
+                <span className={`text-xs font-semibold uppercase tracking-[0.1em] ${accent}`}>
+                  {item.categoryLabel}
+                </span>
+                <h3 className={`font-serif text-lg sm:text-xl font-normal leading-snug ${ink}`}>
                   {item.title}
                 </h3>
-                <p className={`text-xs mt-1 line-clamp-1 ${isDark ? "text-[#9E9EA7]" : "text-[#5C554B]"}`}>
+                <p className={`text-sm leading-relaxed ${muted}`}>
                   {item.description}
                 </p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
-
-        {/* Instagram CTA */}
-        <div className="mt-14 text-center">
-          <a
-            href={shopInfo.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] px-7 py-4 rounded-full font-semibold transition-all border ${
-              isDark
-                ? "btn-pill-outline-dark"
-                : "bg-white border-[#DED7C8] text-[#1C1A17] hover:bg-[#ECE7DC]"
-            }`}
-          >
-            <Instagram className={`w-4 h-4 ${isDark ? "text-[#C89B58]" : "text-[#9A7743]"}`} />
-            <span>Ver todos os trabalhos no Instagram {shopInfo.instagramHandle}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
       </div>
     </section>
   );
