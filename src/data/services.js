@@ -25,8 +25,8 @@ export const servicesData = [
   {
     id: "corte-barba-terapia",
     name: "Corte e Barba Terapia",
-    price: 15.0,
-    priceFormatted: "15,00 €",
+    price: 17.0,
+    priceFormatted: "17,00 €",
     duration: "40 min",
     badge: "Mais procurado",
     shortDesc: "A combinação perfeita: corte personalizado com barbaterapia completa a vapor de ozónio.",
@@ -37,6 +37,23 @@ export const servicesData = [
       "Corte de cabelo completo à escolha",
       "Sessão de barbaterapia com vapor de ozónio",
       "Toalha aquecida e bálsamo pós-barba nutritivo"
+    ]
+  },
+  {
+    id: "corte-barba-normal",
+    name: "Corte e Barba Normal",
+    price: 15.0,
+    priceFormatted: "15,00 €",
+    duration: "35 min",
+    badge: "Novo",
+    shortDesc: "Corte de cabelo personalizado combinado com acerto e alinhamento tradicional da barba.",
+    image: "/images/gabriel_cutting.jpg",
+    video: "/videos/corte_barba.mp4",
+    featured: true,
+    details: [
+      "Corte de cabelo completo à escolha",
+      "Corte, acerto e alinhamento da barba",
+      "Contornos definidos à navalha e finalização"
     ]
   },
   {

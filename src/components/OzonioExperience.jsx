@@ -52,7 +52,7 @@ export default function OzonioExperience({ onOpenBooking }) {
             <div className="pt-2">
               <button
                 type="button"
-                onClick={() => onOpenBooking({ id: "corte-barba-terapia", name: "Corte e Barba Terapia", priceFormatted: "15,00 €" })}
+                onClick={() => onOpenBooking({ id: "corte-barba-terapia", name: "Corte e Barba Terapia", priceFormatted: "17,00 €" })}
                 className="btn-gold px-6 py-3.5 rounded-xl text-sm font-bold flex items-center gap-2.5 cursor-pointer shadow-xl"
               >
                 <Calendar className="w-4 h-4" />

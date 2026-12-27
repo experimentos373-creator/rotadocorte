@@ -46,7 +46,7 @@ export const translations = {
       benefit2Desc: "As propriedades do ozónio purificam a epiderme, eliminam bactérias e previnem borbulhas ou pelos encravados.",
       benefit3Title: "Toalha Quente Aromática & Hidratação",
       benefit3Desc: "Infusão de toalha de algodão aquecida com óleos essenciais para uma sensação de spa e relaxamento profundo.",
-      cta: "Agendar Barbaterapia (€ 15)"
+      cta: "Agendar Barbaterapia (€ 17)"
     },
     stats: {
       hoursTitle: "Até às 22:00",
@@ -172,7 +172,7 @@ export const translations = {
       benefit2Desc: "Active ozone purifies the skin surface, eliminating bacteria and preventing razor bumps.",
       benefit3Title: "Aromatic Hot Towel & Hydration",
       benefit3Desc: "Steamed Egyptian cotton towel infused with botanical essences for deep relaxation.",
-      cta: "Book Beard Therapy (€ 15)"
+      cta: "Book Beard Therapy (€ 17)"
     },
     stats: {
       hoursTitle: "Until 22:00",
@@ -298,7 +298,7 @@ export const translations = {
       benefit2Desc: "El ozono purifica la piel y previene foliculitis y pelos enquistados.",
       benefit3Title: "Toalla Caliente Aromática",
       benefit3Desc: "Toalla caliente con aceites esenciales para una relajación profunda.",
-      cta: "Reservar Barbaterapia (€ 15)"
+      cta: "Reservar Barbaterapia (€ 17)"
     },
     stats: {
       hoursTitle: "Hasta las 22:00",
@@ -424,7 +424,7 @@ export const translations = {
       benefit2Desc: "L'ozone purifie l'épiderme et prévient les poils incarnés.",
       benefit3Title: "Serviette Chaude Aromatique",
       benefit3Desc: "Serviette chaude infusée d'huiles essentielles pour une détente totale.",
-      cta: "Réserver Barbothérapie (15 €)"
+      cta: "Réserver Barbothérapie (17 €)"
     },
     stats: {
       hoursTitle: "Jusqu'à 22h00",

@@ -149,12 +149,12 @@ export default function OzonioSection({ onOpenBooking }) {
             <div className="pt-2 flex items-center gap-4">
               <button
                 type="button"
-                onClick={() => onOpenBooking({ id: "corte-barba-terapia", name: "Corte e Barba Terapia", priceFormatted: "15,00 €" })}
+                onClick={() => onOpenBooking({ id: "corte-barba-terapia", name: "Corte e Barba Terapia", priceFormatted: "17,00 €" })}
                 className={`text-xs uppercase tracking-[0.16em] px-7 py-4 rounded-full flex items-center gap-2 cursor-pointer shadow-xl font-bold transition-all ${
                   isDark ? "btn-pill-gold" : "bg-[#1C1A17] text-[#FAF8F5] hover:bg-[#2F2B26]"
                 }`}
               >
-                <span>{t.ozone?.cta || "Agendar Barbaterapia (€ 15)"}</span>
+                <span>{t.ozone?.cta || "Agendar Barbaterapia (€ 17)"}</span>
                 <ArrowUpRight className={`w-3.5 h-3.5 ${isDark ? "text-black" : "text-[#D6B78B]"}`} />
               </button>
             </div>
