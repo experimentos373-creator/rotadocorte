@@ -38,7 +38,7 @@ import {
 export default function BookingModal({ isOpen, onClose, preselectedService }) {
   const { t } = useLanguage();
   const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const isDark = true; // Keep dark surface so high-contrast light text remains legible in both themes
 
   // Streamlined 4-step wizard + 5th confirmation:
   // 1 = Serviços, 2 = Data, 3 = Horário (slots 30m), 4 = Detalhes, 5 = Confirmação

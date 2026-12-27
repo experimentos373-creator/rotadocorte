@@ -25,12 +25,11 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contactar a Barbearia Rota Do Corte por WhatsApp"
-      className={`fixed bottom-[76px] right-4 lg:bottom-6 lg:right-6 z-40 min-h-[48px] px-4 rounded-[4px] bg-[#1F7A46] hover:bg-[#196338] text-[#F5F1EA] border border-[#F5F1EA]/15 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] transition-all duration-150 ${
+      className={`fixed bottom-[76px] right-4 lg:bottom-5 lg:right-5 z-40 w-12 h-12 rounded-[4px] bg-[#1F7A46] hover:bg-[#196338] text-[#F5F1EA] border border-[#F5F1EA]/15 flex items-center justify-center transition-all duration-150 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
       }`}
     >
       <WhatsAppIcon className="w-5 h-5 fill-current shrink-0" />
-      <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
 }

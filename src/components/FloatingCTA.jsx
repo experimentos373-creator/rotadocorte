@@ -31,10 +31,10 @@ export default function FloatingCTA({ onOpenBooking }) {
         <button
           type="button"
           onClick={() => onOpenBooking()}
-          className={isDark ? "btn-primary w-full" : "btn-primary-light w-full"}
+          className={`${isDark ? "btn-primary" : "btn-primary-light"} w-full whitespace-nowrap`}
         >
-          <Calendar className="w-4 h-4" />
-          <span>{t.nav.bookNow}</span>
+          <Calendar className="w-4 h-4 shrink-0" />
+          <span>Agendar</span>
         </button>
       </div>
     </aside>
